@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TmJob - 스마트 채용정보 검색 서비스</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-light: #eff6ff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-400: #9ca3af;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+      color: var(--gray-800);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--blue); letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+      color: var(--white);
+      padding: 100px 24px 80px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--white);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .hero-cta:hover { background: #e0eaff; }
+
+    /* SECTION */
+    section { padding: 80px 24px; }
+    section:nth-child(even) { background: var(--gray-50); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--gray-600);
+      margin-bottom: 52px;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 12px;
+      padding: 28px 24px;
+      transition: box-shadow 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .feature-card p { font-size: 0.9rem; color: var(--gray-600); }
+
+    /* API SOURCE */
+    .api-box {
+      background: var(--blue-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .api-icon { font-size: 2.4rem; flex-shrink: 0; }
+    .api-box h3 { font-size: 1.1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px; }
+    .api-box p { font-size: 0.9rem; color: var(--gray-600); }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .step {
+      text-align: center;
+      flex: 1;
+      min-width: 160px;
+      max-width: 200px;
+      padding: 0 16px;
+    }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .step h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .step p { font-size: 0.85rem; color: var(--gray-600); }
+
+    /* TECH STACK */
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .tech-tag {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 20px;
+      padding: 8px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--gray-800);
+      color: var(--gray-400);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--white); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <span class="logo">TmJob</span>
+      <div class="nav-links">
+        <a href="#features">주요기능</a>
+        <a href="#how">이용방법</a>
+        <a href="#tech">기술스택</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="badge">고용24(Work24) OpenAPI 연동 서비스</div>
+    <h1>스마트 채용정보<br>검색 플랫폼</h1>
+    <p>키워드, 지역, 경력, 고용형태로 원하는 채용공고를 빠르게 찾고 관리하세요.</p>
+    <a href="#features" class="hero-cta">서비스 소개 보기</a>
+  </div>
+
+  <section id="features">
+    <div class="section-inner">
+      <div class="section-title">주요 기능</div>
+      <div class="section-sub">구직자에게 필요한 핵심 기능을 제공합니다</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>통합 채용공고 검색</h3>
+          <p>고용24 OpenAPI를 통해 전국 채용공고를 실시간으로 검색합니다. 키워드·지역·경력·고용형태 필터를 지원합니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔖</div>
+          <h3>공고 북마크 관리</h3>
+          <p>관심 있는 채용공고를 북마크로 저장하고, 언제든지 빠르게 다시 확인할 수 있습니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3>공고 상세 조회</h3>
+          <p>채용공고의 상세 정보(근무조건, 급여, 마감일 등)를 한눈에 확인할 수 있습니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>검색 이력 저장</h3>
+          <p>조회한 채용공고가 로컬 DB에 저장되어, 인터넷 연결 없이도 이전에 본 공고를 다시 열람할 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-title">데이터 출처</div>
+      <div class="section-sub">공신력 있는 공공 데이터를 활용합니다</div>
+      <div class="api-box">
+        <div class="api-icon">🏛️</div>
+        <div>
+          <h3>고용24 (Work24) OpenAPI</h3>
+          <p>고용노동부 산하 고용24(구 워크넷)의 공식 OpenAPI를 사용하여 채용정보를 제공합니다. 전국 기업의 채용공고를 실시간으로 조회하며, 데이터의 정확성과 최신성을 보장합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="section-inner">
+      <div class="section-title">이용 방법</div>
+      <div class="section-sub">3단계로 간편하게 이용할 수 있습니다</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>조건 입력</h4>
+          <p>키워드, 지역, 경력, 고용형태 등 원하는 조건을 입력합니다</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>공고 검색</h4>
+          <p>고용24 OpenAPI에서 실시간으로 맞춤 채용공고를 불러옵니다</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>저장 & 관리</h4>
+          <p>관심 공고를 북마크하고 저장 목록에서 편리하게 관리합니다</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <div class="section-inner">
+      <div class="section-title">기술 스택</div>
+      <div class="section-sub">검증된 오픈소스 기술로 안정적인 서비스를 구현합니다</div>
+      <div class="tech-list">
+        <span class="tech-tag">Python 3.14</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">SQLAlchemy</span>
+        <span class="tech-tag">SQLite</span>
+        <span class="tech-tag">Next.js 16</span>
+        <span class="tech-tag">React 19</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Tailwind CSS</span>
+        <span class="tech-tag">고용24 OpenAPI</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>TmJob</strong> — 고용24 OpenAPI 기반 채용정보 검색 서비스<br>
+    <span style="margin-top:6px;display:block;">본 서비스는 고용노동부 고용24 OpenAPI를 활용하여 채용정보를 제공합니다.</span>
+  </footer>
+
+</body>
+</html>
